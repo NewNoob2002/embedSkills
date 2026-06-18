@@ -1,0 +1,3 @@
+display_name: Static Analysis
+short_description: Run and interpret static analysis for embedded C, C++, or Rust firmware.
+default_prompt: Use static-analysis to run the project analyzer, interpret warnings, prioritize actionable defects, and capture CI evidence.

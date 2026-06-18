@@ -1,0 +1,3 @@
+display_name: Modbus Debug
+short_description: Validate Modbus RTU or TCP registers, timing, CRC, and exceptions.
+default_prompt: Use modbus-debug to exercise the Modbus interface, validate register behavior, and capture protocol evidence.

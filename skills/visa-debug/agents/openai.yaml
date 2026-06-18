@@ -1,0 +1,3 @@
+display_name: VISA Debug
+short_description: Automate VISA and SCPI lab instruments for hardware verification.
+default_prompt: Use visa-debug to identify instruments, apply safe limits, run SCPI sequences, capture measurements, and produce HIL evidence.

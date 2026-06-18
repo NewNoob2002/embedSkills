@@ -1,0 +1,3 @@
+display_name: Memory Analysis
+short_description: Analyze firmware map files, section sizes, stack, heap, and memory faults.
+default_prompt: Use memory-analysis to inspect linker maps, size reports, section placement, memory regressions, and crash addresses.

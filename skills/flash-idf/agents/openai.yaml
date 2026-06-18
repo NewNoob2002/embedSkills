@@ -1,0 +1,3 @@
+display_name: Flash IDF
+short_description: Flash ESP-IDF firmware and capture serial boot evidence.
+default_prompt: Use flash-idf to program ESP-IDF build artifacts over the selected serial port and capture deployment plus monitor evidence.

@@ -1,0 +1,3 @@
+display_name: Flash OpenOCD
+short_description: Program and verify MCU firmware through OpenOCD-compatible probes.
+default_prompt: Use flash-openocd to program the selected firmware artifact, verify flash contents, reset the target, and capture deployment evidence.

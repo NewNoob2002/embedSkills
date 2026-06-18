@@ -1,0 +1,3 @@
+display_name: Build CMake
+short_description: Configure, build, and inspect CMake-based embedded firmware artifacts.
+default_prompt: Use build-cmake to configure and build this embedded firmware project, then report produced ELF, HEX/BIN, map, size, and metadata artifacts.

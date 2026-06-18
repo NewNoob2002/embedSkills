@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""Detect likely embedded project type and useful entry points."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+
+MARKERS = {
+    "cmake": ["CMakeLists.txt", "CMakePresets.json"],
+    "esp-idf": ["sdkconfig", "main/CMakeLists.txt"],
+    "platformio": ["platformio.ini"],
+    "keil": ["*.uvprojx", "*.uvoptx"],
+    "iar": ["*.eww", "*.ewp"],
+    "stm32": ["*.ioc", "Drivers/STM32*_HAL_Driver"],
+    "zephyr": ["west.yml", "prj.conf"],
+}
+
+
+def glob_exists(root: Path, pattern: str) -> bool:
+    return any(root.glob(pattern))
+
+
+def detect(root: Path) -> dict:
+    hits: dict[str, list[str]] = {}
+    for kind, patterns in MARKERS.items():
+        found = []
+        for pattern in patterns:
+            if any(ch in pattern for ch in "*?[]"):
+                if glob_exists(root, pattern):
+                    found.append(pattern)
+            elif (root / pattern).exists():
+                found.append(pattern)
+        if found:
+            hits[kind] = found
+
+    suggestions = []
+    if "esp-idf" in hits:
+        suggestions.extend(["build-idf", "flash-idf", "serial-monitor"])
+    if "cmake" in hits:
+        suggestions.extend(["build-cmake", "flash-openocd", "debug-gdb-openocd"])
+    if "stm32" in hits:
+        suggestions.extend(["stm32-hal-development", "flash-openocd"])
+    if "platformio" in hits:
+        suggestions.extend(["build-cmake", "serial-monitor"])
+
+    return {
+        "root": str(root.resolve()),
+        "markers": hits,
+        "suggested_skills": sorted(set(suggestions)),
+    }
+
+
+def main() -> int:
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("path", nargs="?", default=".", help="Project root")
+    args = parser.parse_args()
+
+    print(json.dumps(detect(Path(args.path)), indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

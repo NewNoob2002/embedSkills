@@ -1,0 +1,3 @@
+display_name: Peripheral Driver
+short_description: Design, implement, and validate low-level MCU peripheral drivers.
+default_prompt: Use peripheral-driver to add or review an MCU peripheral driver with tests, interrupts, DMA, timeouts, and hardware validation hooks.

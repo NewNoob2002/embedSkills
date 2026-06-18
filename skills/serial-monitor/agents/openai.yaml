@@ -1,0 +1,3 @@
+display_name: Serial Monitor
+short_description: Capture UART, RTT, SWO, ITM, or runtime telemetry evidence.
+default_prompt: Use serial-monitor to capture runtime logs, verify required boot or health events, and normalize evidence for CI or HIL.

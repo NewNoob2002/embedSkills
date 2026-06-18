@@ -1,0 +1,3 @@
+display_name: Debug GDB OpenOCD
+short_description: Run symbol-aware GDB debug sessions through OpenOCD.
+default_prompt: Use debug-gdb-openocd to connect GDB to the target, load exact ELF symbols, inspect execution, and capture fault evidence.
