@@ -19,9 +19,18 @@ Require project root, target chip, ESP-IDF version or environment, `sdkconfig`, 
 
 Look for `sdkconfig`, `main/CMakeLists.txt`, `idf_component.yml`, `partitions.csv`, `managed_components`, and `build/project_description.json`.
 
+For the ESP-IDF environment, first check whether `idf.py` is on `PATH` and `IDF_PATH` points to a directory containing `export.sh`. If either is missing, automatically search likely SDK locations for `esp-idf/export.sh`, prioritizing:
+
+1. `$IDF_PATH/export.sh` when `IDF_PATH` is already set.
+2. `$HOME/esp/esp-idf/export.sh` and `$HOME/esp-idf/export.sh`.
+3. Any `esp-idf/export.sh` under `$HOME/.espressif`, including nested SDK layouts.
+4. Other shallow `esp-idf/export.sh` matches under `$HOME/esp`.
+
+When a candidate is found, export it into the active shell with `source <candidate>/export.sh` before running any `idf.py` command. Because shell environment changes do not persist across separate command invocations, source `export.sh` in the same shell session or same command that runs `idf.py`.
+
 ## Execution Steps
 
-Confirm IDF environment, set target if needed, build with `idf.py build`, inspect size output, and preserve app, bootloader, partition table, ELF, map, and flash args.
+Confirm or bootstrap the IDF environment, set target if needed, build with `idf.py build`, inspect size output, and preserve app, bootloader, partition table, ELF, map, and flash args.
 
 ## Failure Offloading
 
@@ -29,7 +38,23 @@ Hand flashing to `flash-idf`, serial boot evidence to `serial-monitor`, map/part
 
 ## Platform Specifications
 
-ESP-IDF environment activation differs by OS and shell. Keep `sdkconfig` and partition table changes explicit and versioned.
+ESP-IDF environment activation differs by OS and shell. On Unix-like shells, prefer sourcing the discovered `export.sh`; on Windows, use the matching ESP-IDF command prompt or export script. Keep `sdkconfig` and partition table changes explicit and versioned.
+
+Recommended Unix bootstrap:
+
+```bash
+if ! command -v idf.py >/dev/null 2>&1 || [ ! -f "${IDF_PATH:-}/export.sh" ]; then
+  export IDF_PATH="$(
+    find "$HOME/esp" "$HOME/.espressif" -maxdepth 6 -type f -path '*/esp-idf/export.sh' 2>/dev/null \
+      | sed 's#/export.sh$##' \
+      | head -n 1
+  )"
+  [ -n "$IDF_PATH" ] && . "$IDF_PATH/export.sh"
+fi
+idf.py --version
+```
+
+If `find` returns multiple ESP-IDF versions, prefer the version requested by the project or user; otherwise use the first valid `export.sh` and report the selected `IDF_PATH`.
 
 ## Output Conventions
 
@@ -41,7 +66,7 @@ Pass build artifacts to `flash-idf`, `serial-monitor`, `memory-analysis`, `stati
 
 ## Workflow
 
-1. Confirm `IDF_PATH`, target chip, `sdkconfig`, and ESP-IDF version.
+1. Confirm or discover `IDF_PATH`, source `export.sh`, and verify `idf.py --version`.
 2. Run target selection when needed.
 3. Build with `idf.py build`.
 4. Preserve app, bootloader, partition table, ELF, map, and size output.
