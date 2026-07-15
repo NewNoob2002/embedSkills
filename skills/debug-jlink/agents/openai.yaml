@@ -1,3 +1,4 @@
-display_name: Debug J-Link
-short_description: Debug firmware with J-Link GDB Server and RTT-aware workflows.
-default_prompt: Use debug-jlink to connect through J-Link GDB Server, inspect target state with exact symbols, and capture debug or RTT evidence.
+interface:
+  display_name: "Debug J-Link"
+  short_description: "Debug MCU firmware through J-Link"
+  default_prompt: "Use $debug-jlink to inspect this target with matching symbols and capture debug evidence."

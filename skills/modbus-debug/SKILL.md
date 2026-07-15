@@ -7,6 +7,8 @@ description: Debug and validate Modbus RTU or Modbus TCP communication for embed
 
 Use this skill to validate Modbus protocol behavior against requirements.
 
+Read [routing notes](references/usage.md) when coordinating protocol, firmware, instrument, or HIL evidence.
+
 ## Applicable Scenarios
 
 Use for Modbus RTU/TCP register validation, slave behavior, master behavior, CRC failures, exception responses, timing, and HIL protocol gates.
@@ -14,6 +16,8 @@ Use for Modbus RTU/TCP register validation, slave behavior, master behavior, CRC
 ## Necessary Inputs
 
 Require RTU/TCP mode, port or host, baud/parity/stop bits for RTU, unit ID, register map, function codes, expected values, and timing limits.
+
+Read `shared/safety.md`. Resolve whether documentation uses zero-based protocol offsets or one-based `4xxxx/3xxxx` notation. Treat all write functions as state-changing and do not issue them without explicit expected values and a cleanup plan.
 
 ## Automatic Detection
 
@@ -44,8 +48,8 @@ Pass protocol evidence to `workflow`, driver defects to `peripheral-driver`, and
 1. Identify RTU or TCP mode.
 2. Confirm port, baud, parity, stop bits, slave ID, and timeout for RTU.
 3. Confirm host, port, unit ID, and timeout for TCP.
-4. Load or infer register map.
-5. Execute read/write tests for each required register.
+4. Load the register map and resolve address notation; do not infer ambiguous offsets.
+5. Execute passive reads first, then only authorized writes for each required register.
 6. Capture request, response, timing, and exception codes.
 7. Compare results with acceptance criteria.
 

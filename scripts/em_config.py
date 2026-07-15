@@ -20,7 +20,7 @@ DEFAULT_CONFIG = {
             "map": "build/target/debug/firmware.map",
         },
     },
-    "flash": {"tool": "openocd", "verify": True, "resetAfterFlash": True},
+    "flash": {"tool": "openocd", "verify": True, "reset_after_flash": True},
     "debug": {
         "server": "openocd",
         "client": "arm-none-eabi-gdb",
@@ -30,7 +30,7 @@ DEFAULT_CONFIG = {
         "transport": "uart",
         "baud": 115200,
         "capture": "artifacts/runtime/serial.log",
-        "requiredEvents": ["boot.complete"],
+        "required_events": ["boot.complete"],
     },
     "validation": {"tests": []},
 }

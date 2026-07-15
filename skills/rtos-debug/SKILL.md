@@ -7,6 +7,8 @@ description: Debug RTOS-based embedded firmware, including FreeRTOS, ThreadX, Ze
 
 Use this skill for scheduler and concurrency issues.
 
+Read [routing notes](references/usage.md) when correlating debugger, runtime, memory, and driver evidence.
+
 ## Applicable Scenarios
 
 Use for FreeRTOS, ThreadX, Zephyr, CMSIS-RTOS, task stalls, stack overflow, priority inversion, deadlocks, queues, timers, and ISR-to-task failures.

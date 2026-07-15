@@ -7,9 +7,13 @@ import argparse
 import shutil
 from pathlib import Path
 
+from validate_repo import validate
+
 
 def copy_tree(src: Path, dst: Path) -> None:
-    if dst.exists():
+    if dst.is_symlink() or dst.is_file():
+        dst.unlink()
+    elif dst.is_dir():
         shutil.rmtree(dst)
     shutil.copytree(src, dst)
 
@@ -30,15 +34,29 @@ def main() -> int:
 
     root = Path(__file__).resolve().parents[1]
     target = Path(args.target).expanduser()
+    validation_errors = validate(root)
+    if validation_errors:
+        rendered = "\n".join(validation_errors)
+        raise SystemExit(f"refusing to install an invalid skill pack:\n{rendered}")
+    skills = sorted(skill for skill in (root / "skills").iterdir() if skill.is_dir())
+
+    conflicts = [
+        target / skill.name
+        for skill in skills
+        if (target / skill.name).exists() or (target / skill.name).is_symlink()
+    ]
+    if conflicts and not args.replace:
+        rendered = "\n".join(str(path) for path in conflicts)
+        raise SystemExit(
+            "installation would be partial because these destinations already exist:\n"
+            f"{rendered}\nrerun with --replace only if overwriting all listed skills is intended"
+        )
+
     target.mkdir(parents=True, exist_ok=True)
 
     installed = []
-    for skill in sorted((root / "skills").iterdir()):
-        if not skill.is_dir():
-            continue
+    for skill in skills:
         destination = target / skill.name
-        if destination.exists() and not args.replace:
-            raise SystemExit(f"{destination} already exists; rerun with --replace to overwrite it")
         copy_tree(skill, destination)
         copy_tree(root / "shared", destination / "shared")
         installed.append(str(destination))

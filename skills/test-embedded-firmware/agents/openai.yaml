@@ -1,0 +1,4 @@
+interface:
+  display_name: "Test Embedded Firmware"
+  short_description: "Test firmware from host unit to HIL"
+  default_prompt: "Use $test-embedded-firmware to design and run the smallest reproducible test for this behavior."

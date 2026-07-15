@@ -1,3 +1,4 @@
-display_name: Peripheral Driver
-short_description: Design, implement, and validate low-level MCU peripheral drivers.
-default_prompt: Use peripheral-driver to add or review an MCU peripheral driver with tests, interrupts, DMA, timeouts, and hardware validation hooks.
+interface:
+  display_name: "Peripheral Driver"
+  short_description: "Develop and review MCU peripheral drivers"
+  default_prompt: "Use $peripheral-driver to implement or review this MCU driver and its validation hooks."

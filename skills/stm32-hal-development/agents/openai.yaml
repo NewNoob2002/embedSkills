@@ -1,3 +1,4 @@
-display_name: STM32 HAL Development
-short_description: Develop STM32 HAL/LL firmware while preserving CubeMX and board conventions.
-default_prompt: Use stm32-hal-development to modify STM32 firmware, preserve generated-code boundaries, and validate clocks, pins, DMA, interrupts, and linker settings.
+interface:
+  display_name: "STM32 HAL Development"
+  short_description: "Develop and validate STM32 HAL firmware"
+  default_prompt: "Use $stm32-hal-development to modify this STM32 project while preserving generated-code boundaries."

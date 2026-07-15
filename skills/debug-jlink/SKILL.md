@@ -7,6 +7,8 @@ description: Debug embedded firmware with SEGGER J-Link GDB Server, J-Link RTT, 
 
 Use this skill for SEGGER-backed debug sessions.
 
+Read [routing notes](references/usage.md) when correlating flash, RTT, memory, RTOS, and log evidence.
+
 ## Applicable Scenarios
 
 Use for J-Link GDB Server sessions, SEGGER RTT workflows, target faults, breakpoint sessions, and register/memory inspection.

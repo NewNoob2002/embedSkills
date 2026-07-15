@@ -7,6 +7,8 @@ description: Flash and verify ESP-IDF firmware with idf.py, esptool.py, serial b
 
 Use this skill for ESP-IDF deployment.
 
+Read [routing notes](references/usage.md) when combining deployment with monitoring or HIL.
+
 ## Applicable Scenarios
 
 Use for ESP32-family serial bootloader flashing, `idf.py flash`, `esptool.py`, monitor startup, and ESP boot validation.
@@ -15,18 +17,20 @@ Use for ESP32-family serial bootloader flashing, `idf.py flash`, `esptool.py`, m
 
 Require serial port, baud rate if nondefault, ESP-IDF build artifacts, target chip, reset mode if relevant, and monitor requirements.
 
+Read `shared/safety.md`. Preserve factory/NVS/calibration partitions unless the requested flash operation explicitly replaces them.
+
 ## Automatic Detection
 
 Look for ESP-IDF build directories, `flasher_args.json`, serial ports, `sdkconfig`, `idf.py` output, and bootloader/partition/app binaries.
 
-For the ESP-IDF environment, first check whether `idf.py` is on `PATH` and `IDF_PATH` points to a directory containing `export.sh`. If either is missing, automatically search likely SDK locations for `esp-idf/export.sh`, prioritizing:
+For the ESP-IDF environment, first check whether `idf.py` is on `PATH` and whether its reported version matches the project. On Unix-like hosts, validate `IDF_PATH/export.sh`; on Windows, inspect the initialized ESP-IDF shell and its matching PowerShell or command script. If Unix discovery is needed, search likely SDK locations for `esp-idf/export.sh`, prioritizing:
 
 1. `$IDF_PATH/export.sh` when `IDF_PATH` is already set.
 2. `$HOME/esp/esp-idf/export.sh` and `$HOME/esp-idf/export.sh`.
 3. Any `esp-idf/export.sh` under `$HOME/.espressif`, including nested SDK layouts.
 4. Other shallow `esp-idf/export.sh` matches under `$HOME/esp`.
 
-When a candidate is found, export it into the active shell with `source <candidate>/export.sh` before running any `idf.py` command. Because shell environment changes do not persist across separate command invocations, source `export.sh` in the same shell session or same command that runs `idf.py`.
+When exactly one compatible Unix candidate is found, source `<candidate>/export.sh` in the same shell session that runs `idf.py`. On Windows, use Espressif's initialized PowerShell/Command Prompt environment or the matching export script; do not try to `source export.sh` in PowerShell. If multiple versions exist and the project does not identify one, report the candidates instead of selecting an arbitrary SDK.
 
 ## Execution Steps
 
@@ -40,21 +44,15 @@ Hand missing artifacts to `build-idf`, runtime logs to `serial-monitor`, memory/
 
 Serial ports are `COMx` on Windows and `/dev/tty*` on Unix-like systems. Boot mode may depend on USB bridge wiring, reset, and boot straps.
 
-Recommended Unix bootstrap:
+Recommended Unix activation when `IDF_PATH` is already known and compatible:
 
 ```bash
-if ! command -v idf.py >/dev/null 2>&1 || [ ! -f "${IDF_PATH:-}/export.sh" ]; then
-  export IDF_PATH="$(
-    find "$HOME/esp" "$HOME/.espressif" -maxdepth 6 -type f -path '*/esp-idf/export.sh' 2>/dev/null \
-      | sed 's#/export.sh$##' \
-      | head -n 1
-  )"
-  [ -n "$IDF_PATH" ] && . "$IDF_PATH/export.sh"
-fi
+[ -f "${IDF_PATH:?select the project-compatible ESP-IDF first}/export.sh" ]
+. "$IDF_PATH/export.sh"
 idf.py --version
 ```
 
-If `find` returns multiple ESP-IDF versions, prefer the version requested by the project or user; otherwise use the first valid `export.sh` and report the selected `IDF_PATH`.
+Use `find` only to enumerate candidates. If it returns multiple ESP-IDF versions, select only the version requested by the project or user. Otherwise stop before build/flash and report the candidates.
 
 ## Output Conventions
 

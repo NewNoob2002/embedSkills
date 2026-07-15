@@ -11,10 +11,31 @@ MARKERS = {
     "cmake": ["CMakeLists.txt", "CMakePresets.json"],
     "esp-idf": ["sdkconfig", "main/CMakeLists.txt"],
     "platformio": ["platformio.ini"],
+    "make": ["Makefile", "makefile"],
+    "meson": ["meson.build", "meson_options.txt"],
     "keil": ["*.uvprojx", "*.uvoptx"],
     "iar": ["*.eww", "*.ewp"],
     "stm32": ["*.ioc", "Drivers/STM32*_HAL_Driver"],
     "zephyr": ["west.yml", "prj.conf"],
+    "buildroot": ["Config.in", "package/Config.in", "configs/*_defconfig", "external.desc"],
+    "yocto": [
+        "conf/bblayers.conf",
+        "build/conf/bblayers.conf",
+        "meta-*/conf/layer.conf",
+        "oe-init-build-env",
+        "poky/oe-init-build-env",
+        "*.bb",
+        "*.bbappend",
+    ],
+    "embedded-linux": [
+        "fitImage",
+        "uImage",
+        "Image",
+        "zImage",
+        "*.dtb",
+        "rootfs.*",
+        "arch/*/boot/dts",
+    ],
 }
 
 
@@ -43,7 +64,17 @@ def detect(root: Path) -> dict:
     if "stm32" in hits:
         suggestions.extend(["stm32-hal-development", "flash-openocd"])
     if "platformio" in hits:
-        suggestions.extend(["build-cmake", "serial-monitor"])
+        suggestions.extend(["workflow", "serial-monitor", "static-analysis"])
+    if "zephyr" in hits:
+        suggestions.extend(["build-cmake", "rtos-debug", "serial-monitor"])
+    if {"buildroot", "yocto", "embedded-linux"} & hits.keys():
+        suggestions.extend([
+            "embedded-linux-development",
+            "deploy-embedded-linux",
+            "debug-embedded-linux",
+        ])
+    if {"make", "meson"} & hits.keys():
+        suggestions.extend(["workflow", "code-review-c-cpp", "static-analysis"])
 
     return {
         "root": str(root.resolve()),

@@ -7,6 +7,8 @@ description: Debug and validate CAN or CAN-FD communication for embedded devices
 
 Use this skill to validate CAN bus behavior.
 
+Read [routing notes](references/usage.md) when coordinating CAN evidence with firmware or HIL work.
+
 ## Applicable Scenarios
 
 Use for CAN/CAN-FD frame validation, heartbeat checks, DBC signal checks, error-counter triage, timing, filters, and bus integration tests.
@@ -14,6 +16,8 @@ Use for CAN/CAN-FD frame validation, heartbeat checks, DBC signal checks, error-
 ## Necessary Inputs
 
 Require adapter/channel, bitrate, CAN-FD settings if any, expected arbitration IDs, DLC, payload or DBC signals, timing limits, and stimulus plan.
+
+Read `shared/safety.md`. Start listen-only when possible; transmit only when the requested scope and allowed arbitration IDs/payloads are explicit because CAN traffic may actuate hardware.
 
 ## Automatic Detection
 
@@ -42,9 +46,9 @@ Pass bus evidence to `workflow`, driver defects to `peripheral-driver`, and runt
 ## Workflow
 
 1. Identify adapter, channel, bitrate, sample point, and CAN-FD settings.
-2. Bring the interface up with the expected bitrate.
+2. Verify wiring, common ground, termination, transceiver mode, and bitrate; bring the interface up listen-only when possible.
 3. Capture baseline traffic before stimulus.
-4. Send required frames or trigger firmware behavior.
+4. Send only authorized frames or trigger firmware behavior.
 5. Validate IDs, DLC, payload, timing, cycle time, and error counters.
 6. Store raw trace and normalized report.
 

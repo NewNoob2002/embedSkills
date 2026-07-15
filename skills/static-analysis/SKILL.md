@@ -5,7 +5,9 @@ description: Run and interpret static analysis for embedded C, C++, or Rust firm
 
 # Static Analysis
 
-Use this skill for pre-hardware quality gates.
+Use this skill for pre-hardware tool-driven quality gates. If the user asks only for analysis or review, report findings without editing files.
+
+Read [routing notes](references/usage.md) when combining analyzers with builds, semantic review, or memory analysis.
 
 ## Applicable Scenarios
 
@@ -25,7 +27,7 @@ Use existing analyzer configuration, generate compile commands if needed, run sc
 
 ## Failure Offloading
 
-Hand compile database generation to `build-cmake` or `build-idf`, memory-specific findings to `memory-analysis`, driver defects to `peripheral-driver`, and CI aggregation to `workflow`.
+Hand compile database generation to `build-cmake` or `build-idf`, semantic review to `code-review-c-cpp`, memory-specific findings to `memory-analysis`, driver defects to `peripheral-driver`, and CI aggregation to `workflow`.
 
 ## Platform Specifications
 
@@ -37,7 +39,7 @@ Return findings ordered by severity with file/line references, applied fixes, su
 
 ## Handover Relationships
 
-Pass build prerequisites to build skills, source fixes to implementation skills, and quality-gate evidence to `workflow`.
+Pass build prerequisites to build skills, source-level reasoning to `code-review-c-cpp`, requested fixes to implementation skills, and quality-gate evidence to `workflow`.
 
 ## Workflow
 
@@ -45,7 +47,7 @@ Pass build prerequisites to build skills, source fixes to implementation skills,
 2. Generate or locate `compile_commands.json` for C/C++ tools.
 3. Run targeted checks first when the change is small.
 4. Classify findings by safety impact, runtime risk, and false-positive likelihood.
-5. Fix actionable findings without broad refactors.
+5. Fix actionable findings without broad refactors only when fixes are requested; otherwise report them.
 6. Store analyzer output as CI evidence.
 
 ## Tools

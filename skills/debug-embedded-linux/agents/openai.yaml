@@ -1,0 +1,4 @@
+interface:
+  display_name: "Debug Embedded Linux"
+  short_description: "Diagnose embedded Linux target failures"
+  default_prompt: "Use $debug-embedded-linux to diagnose this target failure with matching symbols and preserved evidence."

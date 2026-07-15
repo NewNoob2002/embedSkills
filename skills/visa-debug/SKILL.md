@@ -7,6 +7,8 @@ description: Control and validate lab instruments with VISA or SCPI during embed
 
 Use this skill to integrate lab instruments into firmware validation.
 
+Read [routing notes](references/usage.md) when coordinating instruments with firmware, protocol, or HIL work.
+
 ## Applicable Scenarios
 
 Use for SCPI/VISA-controlled power supplies, oscilloscopes, DMMs, signal generators, electronic loads, and instrument-backed HIL tests.
@@ -14,6 +16,8 @@ Use for SCPI/VISA-controlled power supplies, oscilloscopes, DMMs, signal generat
 ## Necessary Inputs
 
 Require VISA resource name, backend, safe limits, SCPI sequence, measurement tolerances, timeout, and cleanup state.
+
+Read `shared/safety.md`. Instrument output enable, load changes, waveform generation, and limit changes are state-changing operations.
 
 ## Automatic Detection
 
@@ -51,7 +55,7 @@ Pass measured hardware evidence to `workflow`, stimulus context to protocol skil
 
 ## Safety
 
-Prefer explicit voltage, current, power, and timeout limits. Never assume an output is safe to enable without checking the test plan or existing project conventions.
+Require explicit voltage, current, power, frequency, duty-cycle, load, and timeout limits as applicable. Query current state when safe, configure limits before setpoints, enable output last, and use `try/finally`-style cleanup in automation. Never assume an output is safe to enable.
 
 ## Output Contract
 

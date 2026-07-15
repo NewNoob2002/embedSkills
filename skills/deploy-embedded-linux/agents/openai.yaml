@@ -1,0 +1,4 @@
+interface:
+  display_name: "Deploy Embedded Linux"
+  short_description: "Safely deploy embedded Linux artifacts"
+  default_prompt: "Use $deploy-embedded-linux to deploy these artifacts to the verified destination with rollback evidence."

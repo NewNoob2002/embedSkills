@@ -7,6 +7,8 @@ description: Analyze embedded firmware memory usage, linker maps, stack, heap, s
 
 Use this skill to understand static and runtime memory behavior.
 
+Read [routing notes](references/usage.md) when selecting build, fault, RTOS, or regression evidence.
+
 ## Applicable Scenarios
 
 Use for map-file review, flash/RAM growth, section overflow, stack/heap issues, linker scripts, memory faults, and release size regressions.

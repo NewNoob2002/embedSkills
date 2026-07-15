@@ -1,0 +1,4 @@
+interface:
+  display_name: "Embedded Linux Development"
+  short_description: "Build embedded Linux software and images"
+  default_prompt: "Use $embedded-linux-development to implement and reproducibly build this target-side Linux change."

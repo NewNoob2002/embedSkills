@@ -7,6 +7,8 @@ description: Design, implement, or review embedded peripheral drivers for GPIO, 
 
 Use this skill for low-level firmware driver work.
 
+Read [routing notes](references/usage.md) when selecting platform, build, RTOS, or hardware validation skills.
+
 ## Applicable Scenarios
 
 Use for GPIO, UART, SPI, I2C, ADC, DAC, PWM, timers, DMA, interrupt handlers, and register/HAL wrapper implementation.
@@ -53,5 +55,8 @@ Pass implementation changes to `build-cmake`, target validation to flash/debug s
 - Keep ISR work minimal.
 - Make timeout behavior explicit.
 - Validate buffer ownership and DMA cache coherency.
+- Validate DMA alignment, lifetime, memory accessibility, and completion/error paths.
 - Avoid blocking calls inside high-priority callbacks.
+- Use register access width, `volatile`, read-modify-write, write-one-to-clear behavior, and memory barriers according to the MCU reference manual; do not apply generic patterns blindly.
+- Make ISR/task/shared-state synchronization and C/C++ object lifetime explicit.
 - Prefer project HAL conventions over new abstraction styles.

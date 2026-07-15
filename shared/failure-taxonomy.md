@@ -27,6 +27,16 @@ Use this taxonomy to classify failures consistently.
 - `debug.symbol.mismatch`: ELF/AXF symbols do not match programmed image.
 - `debug.halt.failed`: target cannot halt or reset deterministically.
 - `debug.fault`: hard fault, bus fault, memory fault, usage fault, assert, or panic.
+- `debug.evidence.mismatch`: symbols, sysroot, build ID, kernel, module, or source revision does not match the deployed target.
+
+## Embedded Linux Build and Deploy
+
+- `linux.toolchain.mismatch`: compiler, target triplet, sysroot, libc, headers, or ABI do not match the target.
+- `linux.image.invalid`: image, manifest, partition layout, DTB, kernel, modules, or rootfs set is internally inconsistent.
+- `linux.deploy.target-ambiguous`: block device, partition, slot, board identity, or destination cannot be proven.
+- `linux.deploy.verify-failed`: written package, image, slot, or filesystem content did not verify.
+- `linux.boot.failed`: bootloader, kernel, device tree, rootfs, init, or required service failed after deployment.
+- `linux.rollback.failed`: expected A/B, OTA, or recovery rollback did not restore a healthy version.
 
 ## Runtime Monitor
 
@@ -50,5 +60,9 @@ Use this taxonomy to classify failures consistently.
 - `test.unit.failed`: host-side unit test failed.
 - `test.hil.failed`: hardware-in-the-loop test failed.
 - `test.coverage.low`: coverage below threshold.
+- `test.flaky`: result changes across identical controlled attempts.
+- `test.infrastructure`: fixture, runner, adapter, instrument, permission, or environment failed independently of the product.
+- `test.timeout`: a bounded test exceeded its deadline and captured failure state.
+- `review.evidence.insufficient`: a suspected code defect lacks enough target, compiler, call-path, or behavior evidence to classify as confirmed.
 - `ci.resource.unavailable`: required board, probe, instrument, or bus resource unavailable.
 - `ci.artifact.missing`: evidence or release artifact missing.

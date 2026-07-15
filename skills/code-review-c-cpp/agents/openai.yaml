@@ -1,0 +1,4 @@
+interface:
+  display_name: "C/C++ Code Review"
+  short_description: "Review embedded C and C++ semantically"
+  default_prompt: "Use $code-review-c-cpp to review this change for concrete correctness and safety defects."

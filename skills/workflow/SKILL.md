@@ -1,11 +1,13 @@
 ---
 name: workflow
-description: Orchestrate the complete embedded firmware closed loop across requirements, code generation, CMake or IDF build, flashing, GDB debugging, runtime monitoring, bus validation, HIL testing, and CI/CD artifact evidence.
+description: Orchestrate the complete MCU and embedded Linux engineering loop across requirements, C/C++ review and development, CMake/ESP-IDF/Linux builds, safe flashing or deployment, GDB and Linux debugging, runtime monitoring, bus validation, automated tests/HIL, and CI/CD evidence. Use when a task spans multiple embedded lifecycle phases or needs traceable coordination between focused skills.
 ---
 
 # Workflow
 
 Use this skill as the top-level coordinator for embedded firmware work.
+
+Read [routing notes](references/usage.md) when selecting and ordering focused skills.
 
 ## Applicable Scenarios
 
@@ -43,21 +45,23 @@ Coordinate all other skills and hand the final evidence package back to the user
 
 1. Requirements and design.
 2. Code generation or source edits.
-3. Build with `build-cmake` or `build-idf`.
-4. Flash with `flash-openocd`, `flash-idf`, or `flash-jlink`.
-5. Debug with `debug-gdb-openocd` or `debug-jlink` when needed.
+3. Review C/C++ with `code-review-c-cpp` and build with `build-cmake`, `build-idf`, or `embedded-linux-development`.
+4. Flash/deploy with `flash-openocd`, `flash-idf`, `flash-jlink`, or `deploy-embedded-linux` after reading `shared/safety.md`.
+5. Debug with `debug-gdb-openocd`, `debug-jlink`, or `debug-embedded-linux` when needed.
 6. Monitor runtime with `serial-monitor`.
 7. Validate buses with `modbus-debug`, `can-debug`, or `visa-debug`.
 8. Analyze memory, RTOS state, and static checks when relevant.
-9. Store evidence using `shared/contracts.md`.
+9. Run `test-embedded-firmware` at the lowest sufficient level and include HIL when hardware behavior matters.
+10. Store evidence using `shared/contracts.md`.
 
 ## Decision Guide
 
 - Use CMake for generic Cortex-M, vendor SDK, Zephyr-like, or custom projects.
 - Use IDF skills for ESP-IDF projects.
+- Use embedded Linux skills for Yocto, Buildroot, kernel/DTB, target services, images, or remote Linux diagnosis.
 - Use J-Link skills when the project requires SEGGER tooling or RTT-first workflows.
 - Use OpenOCD skills when the project already has OpenOCD configs or ST-Link/CMSIS-DAP probes.
 
 ## Completion Criteria
 
-The task is complete when the firmware image is traceable from source and requirement through build artifact, programmed hardware, runtime evidence, protocol evidence, and test result.
+The task is complete when the change is traceable from requirement and review through reproducible artifact, verified deployment, runtime/protocol evidence, and test result. Do not claim hardware verification when no target was available; state the residual risk.

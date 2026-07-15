@@ -1,3 +1,4 @@
-display_name: Flash J-Link
-short_description: Program and verify firmware with SEGGER J-Link tooling.
-default_prompt: Use flash-jlink to program the firmware artifact through J-Link, verify it, reset or run the target, and capture deployment evidence.
+interface:
+  display_name: "Flash J-Link"
+  short_description: "Flash and verify firmware with J-Link"
+  default_prompt: "Use $flash-jlink to program and verify this firmware with the selected J-Link probe."

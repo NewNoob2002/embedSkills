@@ -7,6 +7,8 @@ description: Flash and verify embedded firmware with OpenOCD using ST-Link, CMSI
 
 Use this skill to program a target and verify the deployed image.
 
+Read [routing notes](references/usage.md) when combining deployment with debug, monitoring, or HIL.
+
 ## Applicable Scenarios
 
 Use when programming MCU firmware through OpenOCD with ST-Link, CMSIS-DAP, J-Link, or other supported probes.
@@ -14,6 +16,8 @@ Use when programming MCU firmware through OpenOCD with ST-Link, CMSIS-DAP, J-Lin
 ## Necessary Inputs
 
 Require firmware artifact path, OpenOCD interface config, target config, probe serial when needed, reset policy, and verification requirement.
+
+For a raw `.bin`, also require the exact flash base address. Read `shared/safety.md` before any state-changing command.
 
 ## Automatic Detection
 
@@ -51,9 +55,19 @@ Pass verified hardware to `debug-gdb-openocd`, `serial-monitor`, `can-debug`, `m
 
 ## Preferred Command
 
+ELF and Intel HEX carry addresses:
+
 ```bash
 openocd -f interface/<probe>.cfg -f target/<mcu>.cfg -c "program <firmware.elf|firmware.hex> verify reset exit"
 ```
+
+A raw binary does not. Supply its verified base address explicitly:
+
+```bash
+openocd -f interface/<probe>.cfg -f target/<mcu>.cfg -c "program firmware.bin verify reset exit <flash-base-address>"
+```
+
+Confirm the exact syntax supported by the installed OpenOCD version before executing; never guess the address.
 
 ## Output Contract
 
@@ -61,4 +75,4 @@ Follow `shared/contracts.md#deployment-contract`.
 
 ## Failure Handling
 
-Use `shared/failure-taxonomy.md` for probe-not-found, target-voltage, protection, verify, and reset failures. Do not keep retrying flash operations without checking cable, power, reset mode, and target config.
+Use `shared/failure-taxonomy.md` for probe-not-found, target-voltage, protection, verify, and reset failures. Do not keep retrying flash operations without checking cable, power, reset mode, and target config. Never mass-erase, unlock protection, or change option bytes unless explicitly in scope and recoverability is understood.

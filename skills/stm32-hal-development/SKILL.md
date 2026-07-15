@@ -7,6 +7,8 @@ description: Develop STM32 firmware using STM32 HAL, LL, CubeMX-generated code, 
 
 Use this skill for STM32 HAL and LL firmware tasks.
 
+Read [routing notes](references/usage.md) when combining CubeMX/HAL work with drivers, builds, flash, or debug.
+
 ## Applicable Scenarios
 
 Use for STM32 HAL/LL, CubeMX-generated projects, clock tree, pinmux, DMA, NVIC, linker scripts, startup files, and board bring-up.

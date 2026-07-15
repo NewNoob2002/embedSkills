@@ -1,3 +1,4 @@
-display_name: RTOS Debug
-short_description: Diagnose RTOS tasks, stacks, queues, priorities, deadlocks, and scheduler state.
-default_prompt: Use rtos-debug to inspect scheduler state, task stacks, queues, mutexes, timers, ISR priorities, and concurrency failures.
+interface:
+  display_name: "RTOS Debug"
+  short_description: "Diagnose RTOS scheduler and concurrency bugs"
+  default_prompt: "Use $rtos-debug to diagnose this scheduler, stack, or concurrency failure."

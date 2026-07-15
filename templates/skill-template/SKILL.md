@@ -43,9 +43,10 @@ Name the skills that should receive this skill's outputs or failures.
 
 1. Detect project, target, tools, and existing conventions.
 2. Consume the relevant shared contract from `shared/contracts.md`.
-3. Execute the smallest reliable command sequence.
-4. Capture evidence in a stable artifact path.
-5. Classify failures with `shared/failure-taxonomy.md`.
+3. Read `shared/safety.md` before any hardware, storage, bus, or instrument state change.
+4. Execute the smallest reliable command sequence.
+5. Capture evidence in a stable artifact path.
+6. Classify failures with `shared/failure-taxonomy.md`.
 
 ## Output
 

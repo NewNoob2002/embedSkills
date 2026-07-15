@@ -1,3 +1,4 @@
-display_name: Embedded Workflow
-short_description: Coordinate the full firmware loop from requirements to hardware evidence.
-default_prompt: Use workflow to choose and combine the embedded skills needed for build, flash, debug, monitor, protocol validation, HIL, and release evidence.
+interface:
+  display_name: "Embedded Workflow"
+  short_description: "Coordinate firmware work through evidence"
+  default_prompt: "Use $workflow to coordinate this embedded task from source through verified evidence."

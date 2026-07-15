@@ -6,6 +6,11 @@ This repository implements a standard embedded firmware skill pack for Codex. It
 
 ```text
 skills/
+  code-review-c-cpp/
+  embedded-linux-development/
+  debug-embedded-linux/
+  deploy-embedded-linux/
+  test-embedded-firmware/
   build-cmake/
   flash-openocd/
   debug-gdb-openocd/
@@ -51,7 +56,9 @@ flowchart TD
     H --> A
 ```
 
-The `skills/workflow` module coordinates the loop. Individual skill modules handle CMake, ESP-IDF, OpenOCD, J-Link, GDB, serial/RTT/SWO monitoring, CAN, Modbus, VISA/SCPI, memory analysis, RTOS debugging, static analysis, STM32 HAL work, and peripheral driver development.
+The `skills/workflow` module coordinates the loop. Individual modules cover semantic C/C++ review; MCU and embedded Linux development; CMake and ESP-IDF builds; safe OpenOCD, J-Link, IDF, and Linux deployment; MCU and Linux debugging; serial/RTT/SWO monitoring; CAN, Modbus, and VISA/SCPI validation; memory, RTOS, and static analysis; STM32 HAL and peripheral drivers; and host-to-HIL testing.
+
+State-changing hardware workflows share the guardrails in `shared/safety.md`. Evidence passed between phases follows `shared/contracts.md`.
 
 ## Validate
 
@@ -60,3 +67,5 @@ python scripts/validate_repo.py .
 python shared/project_detect.py .
 python scripts/em_config.py --print-default
 ```
+
+The repository validator also checks current skill frontmatter, required sections, `agents/openai.yaml` nesting/quoting/default prompts, references, and scripts.

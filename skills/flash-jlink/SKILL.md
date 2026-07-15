@@ -7,6 +7,8 @@ description: Flash and verify embedded firmware with SEGGER J-Link tools. Use wh
 
 Use this skill for SEGGER J-Link deployment.
 
+Read [routing notes](references/usage.md) when combining deployment with debug, monitoring, or HIL.
+
 ## Applicable Scenarios
 
 Use when firmware must be programmed with SEGGER J-Link Commander, J-Flash, or related J-Link tooling.
@@ -14,6 +16,8 @@ Use when firmware must be programmed with SEGGER J-Link Commander, J-Flash, or r
 ## Necessary Inputs
 
 Require device name, probe serial when needed, interface, speed, firmware artifact, verify policy, and reset/run policy.
+
+For a raw `.bin`, also require the exact load address. Read `shared/safety.md` before any state-changing command.
 
 ## Automatic Detection
 
@@ -52,7 +56,7 @@ Pass verified hardware to `debug-jlink`, `serial-monitor`, bus validation skills
 
 ```text
 device <device-name>
-if SWD
+si SWD
 speed 4000
 connect
 loadfile <firmware.hex>
@@ -60,6 +64,8 @@ r
 g
 exit
 ```
+
+Use `loadfile firmware.bin <address>` for a raw binary; never infer its address. Do not unlock, recover, or mass-erase a protected target unless that destructive operation is explicitly in scope.
 
 ## Output Contract
 

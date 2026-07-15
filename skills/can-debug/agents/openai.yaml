@@ -1,3 +1,4 @@
-display_name: CAN Debug
-short_description: Validate CAN or CAN-FD frames, timing, payloads, and decoded signals.
-default_prompt: Use can-debug to capture and validate CAN traffic, send required stimuli, and produce bus evidence.
+interface:
+  display_name: "CAN Debug"
+  short_description: "Validate CAN and CAN-FD behavior"
+  default_prompt: "Use $can-debug to validate this CAN interface and capture safety-aware bus evidence."

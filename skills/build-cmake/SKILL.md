@@ -1,15 +1,17 @@
 ---
 name: build-cmake
-description: Build embedded firmware projects with CMake, Ninja, Make, or arm-none-eabi toolchains. Use when configuring, compiling, linking, generating ELF/HEX/BIN/map artifacts, producing compile_commands.json, checking size reports, or diagnosing CMake build failures for MCU firmware.
+description: Build embedded firmware projects configured by CMake with Ninja, Makefile, or other CMake generators and cross-toolchains. Use when configuring, compiling, linking, generating ELF/HEX/BIN/map artifacts, producing compile_commands.json, checking size reports, or diagnosing CMake build failures for MCU firmware; do not use for unrelated hand-written Make or PlatformIO builds.
 ---
 
 # Build CMake
 
 Use this skill to produce reproducible embedded firmware build artifacts.
 
+Read [routing notes](references/usage.md) when combining this build with downstream skills.
+
 ## Applicable Scenarios
 
-Use for CMake, Ninja, Make, vendor-CMake, and Cortex-M cross-build projects that must emit firmware artifacts.
+Use for CMake projects using Ninja, Makefile, vendor, or other generators that must emit firmware artifacts.
 
 ## Necessary Inputs
 
@@ -47,12 +49,14 @@ Pass successful artifacts to `flash-openocd`, `flash-jlink`, `debug-gdb-openocd`
 4. Build the firmware target.
 5. Confirm artifacts: ELF or AXF, HEX or BIN, map file, size report, metadata, and compile commands when supported.
 6. Preserve the exact compiler, linker script, flags, source revision, and artifact checksums.
+7. Run tests requested by the project and hand their evidence to `test-embedded-firmware`.
 
 ## Preferred Commands
 
 ```bash
 cmake -S . -B build/<target>/<config> -DCMAKE_BUILD_TYPE=<Debug|Release> -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 cmake --build build/<target>/<config> --target <firmware-target>
+ctest --test-dir build/<target>/<config> --output-on-failure
 arm-none-eabi-size build/<target>/<config>/<firmware>.elf
 ```
 

@@ -7,6 +7,8 @@ description: Capture and analyze embedded runtime logs over UART, serial ports, 
 
 Use this skill to collect runtime evidence without an interactive debugger.
 
+Read [routing notes](references/usage.md) when coordinating reset, trace, protocol, or HIL capture.
+
 ## Applicable Scenarios
 
 Use for UART, RTT, SWO, ITM, boot logs, health events, smoke tests, and CI/HIL runtime telemetry capture.
@@ -43,10 +45,11 @@ Pass runtime evidence to `workflow`, bus skills, `rtos-debug`, or debug skills f
 
 1. Determine transport: UART, RTT, SWO, ITM, or project-specific stream.
 2. Configure port, baud, parity, stop bits, and timeout.
-3. Start capture before reset when boot logs matter.
-4. Reset or run the target.
-5. Capture raw logs and normalize important events.
-6. Check required events from the test plan.
+3. Determine whether opening the port or toggling DTR/RTS resets or enters the bootloader; set lines deliberately.
+4. Start capture before reset when boot logs matter.
+5. Reset or run the target.
+6. Capture raw bytes losslessly before decoding text; record encoding and dropped/invalid byte counts.
+7. Normalize important events and check required events from the test plan.
 
 ## Evidence
 

@@ -1,3 +1,4 @@
-display_name: Build IDF
-short_description: Build ESP-IDF firmware and preserve app, bootloader, partition, ELF, and map artifacts.
-default_prompt: Use build-idf to configure and build this ESP-IDF project, then report app, bootloader, partition table, ELF, map, size, and metadata artifacts.
+interface:
+  display_name: "Build IDF"
+  short_description: "Build and inspect ESP-IDF firmware"
+  default_prompt: "Use $build-idf to build this ESP-IDF project and report its reproducible artifacts."

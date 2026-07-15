@@ -7,6 +7,8 @@ description: Debug embedded firmware with GDB connected to OpenOCD. Use for scri
 
 Use this skill to connect GDB to a target through OpenOCD.
 
+Read [routing notes](references/usage.md) when correlating flash, fault, memory, RTOS, and log evidence.
+
 ## Applicable Scenarios
 
 Use for OpenOCD-backed GDB debugging, crash reproduction, breakpoint sessions, register inspection, memory reads, and fault capture.
@@ -64,4 +66,4 @@ Follow `shared/contracts.md#debug-session-contract`.
 
 ## Fault Triage
 
-For Cortex-M faults, inspect CFSR, HFSR, MMFAR, BFAR, MSP, PSP, LR, PC, and xPSR. Preserve the GDB transcript as debug evidence.
+For Cortex-M faults, inspect the fault registers implemented by the exact core (for example CFSR, HFSR, MMFAR, and BFAR on cores that provide them), plus MSP, PSP, LR, PC, and xPSR. Decode the exception stack frame and EXC_RETURN before trusting a raw backtrace. Preserve the GDB transcript as debug evidence.
