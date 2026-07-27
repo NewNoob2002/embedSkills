@@ -17,7 +17,7 @@ Use for Modbus RTU/TCP register validation, slave behavior, master behavior, CRC
 
 Require RTU/TCP mode, port or host, baud/parity/stop bits for RTU, unit ID, register map, function codes, expected values, and timing limits.
 
-Read `shared/safety.md`. Resolve whether documentation uses zero-based protocol offsets or one-based `4xxxx/3xxxx` notation. Treat all write functions as state-changing and do not issue them without explicit expected values and a cleanup plan.
+Read `shared/safety.md` and create `safety_preflight` before writes. Resolve whether documentation uses zero-based protocol offsets or one-based `4xxxx/3xxxx` notation. Treat all write functions as state-changing and do not issue them without explicit expected values and a cleanup plan.
 
 ## Automatic Detection
 
@@ -59,4 +59,4 @@ Record function code, address, quantity, payload, response, elapsed time, and pa
 
 ## Output Contract
 
-Follow `shared/contracts.md#bus-validation-contract`.
+Follow `shared/contracts.md#bus-and-instrument-validation-contract`.

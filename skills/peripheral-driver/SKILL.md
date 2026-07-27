@@ -23,7 +23,7 @@ Look for existing driver folders, HAL/LL/register conventions, device tree or pi
 
 ## Execution Steps
 
-Follow existing driver style, implement initialization/runtime/ISR boundaries, add test seams and observability, build, flash if needed, and validate with runtime or bus evidence.
+Follow existing driver style, implement initialization/runtime/ISR boundaries, add test seams and observability, build, then hand flashing and active validation to the relevant safety-aware skill. Read `shared/safety.md` and create `safety_preflight` before any direct hardware execution.
 
 ## Failure Offloading
 

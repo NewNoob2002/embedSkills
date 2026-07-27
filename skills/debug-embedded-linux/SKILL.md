@@ -17,6 +17,8 @@ Use for user-space crashes/hangs, service failures, loader/ABI problems, resourc
 
 Require target access, symptom/reproduction, architecture/ABI, deployed artifact identity, matching unstripped symbols, sysroot/rootfs manifest, kernel/module build IDs when relevant, and constraints on process interruption.
 
+Read `shared/safety.md` and create `safety_preflight` before attaching a debugger, restarting a service, changing trace settings, or otherwise perturbing a target that cannot tolerate it.
+
 ## Automatic Detection
 
 Inspect build IDs, core dumps, journal/syslog/dmesg, service status, `/proc`, executable/interpreter/library metadata, kernel config, modules, debug packages, and prior build/deployment contracts.

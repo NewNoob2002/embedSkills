@@ -57,12 +57,13 @@ def detect(root: Path) -> dict:
             hits[kind] = found
 
     suggestions = []
+    manual_selection = []
     if "esp-idf" in hits:
         suggestions.extend(["build-idf", "flash-idf", "serial-monitor"])
-    if "cmake" in hits:
-        suggestions.extend(["build-cmake", "flash-openocd", "debug-gdb-openocd"])
+    elif "cmake" in hits:
+        suggestions.append("build-cmake")
     if "stm32" in hits:
-        suggestions.extend(["stm32-hal-development", "flash-openocd"])
+        suggestions.append("stm32-hal-development")
     if "platformio" in hits:
         suggestions.extend(["workflow", "serial-monitor", "static-analysis"])
     if "zephyr" in hits:
@@ -75,11 +76,24 @@ def detect(root: Path) -> dict:
         ])
     if {"make", "meson"} & hits.keys():
         suggestions.extend(["workflow", "code-review-c-cpp", "static-analysis"])
+    for tool in ("platformio", "keil", "iar"):
+        if tool in hits:
+            manual_selection.append(
+                f"{tool} project detected: no dedicated build/flash skill is bundled; use workflow only after selecting the project-owned toolchain."
+            )
+
+    classification = "unknown"
+    for candidate in ("esp-idf", "zephyr", "stm32", "yocto", "buildroot", "embedded-linux", "cmake"):
+        if candidate in hits:
+            classification = candidate
+            break
 
     return {
         "root": str(root.resolve()),
+        "classification": classification,
         "markers": hits,
         "suggested_skills": sorted(set(suggestions)),
+        "manual_selection_required": manual_selection,
     }
 
 

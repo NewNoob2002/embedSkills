@@ -46,13 +46,13 @@ Coordinate all other skills and hand the final evidence package back to the user
 1. Requirements and design.
 2. Code generation or source edits.
 3. Review C/C++ with `code-review-c-cpp` and build with `build-cmake`, `build-idf`, or `embedded-linux-development`.
-4. Flash/deploy with `flash-openocd`, `flash-idf`, `flash-jlink`, or `deploy-embedded-linux` after reading `shared/safety.md`.
-5. Debug with `debug-gdb-openocd`, `debug-jlink`, or `debug-embedded-linux` when needed.
-6. Monitor runtime with `serial-monitor`.
-7. Validate buses with `modbus-debug`, `can-debug`, or `visa-debug`.
+4. Before every state-changing action, read `shared/safety.md`, create an approved `safety_preflight`, and record target identity, bounds, and recovery path.
+5. Flash/deploy with `flash-openocd`, `flash-idf`, `flash-jlink`, or `deploy-embedded-linux` only after that gate.
+6. Debug with `debug-gdb-openocd`, `debug-jlink`, or `debug-embedded-linux` when needed; do not infer permission to reset or halt.
+7. Monitor runtime with `serial-monitor` and validate buses with `modbus-debug`, `can-debug`, or `visa-debug` only within the preflight scope.
 8. Analyze memory, RTOS state, and static checks when relevant.
 9. Run `test-embedded-firmware` at the lowest sufficient level and include HIL when hardware behavior matters.
-10. Store evidence using `shared/contracts.md`.
+10. Store evidence using `shared/contracts.md`, including every state-change preflight.
 
 ## Decision Guide
 

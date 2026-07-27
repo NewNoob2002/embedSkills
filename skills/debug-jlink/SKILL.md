@@ -15,7 +15,7 @@ Use for J-Link GDB Server sessions, SEGGER RTT workflows, target faults, breakpo
 
 ## Necessary Inputs
 
-Require exact ELF/AXF symbols, device name, interface, speed, probe serial when needed, GDB server port, and debug objective.
+Require exact ELF/AXF symbols, device name, interface, speed, probe serial when needed, GDB server port, and debug objective. Read `shared/safety.md` and create `safety_preflight` before a reset, halt, run, or timing-perturbing debug attachment.
 
 ## Automatic Detection
 
@@ -43,10 +43,11 @@ Pass debug evidence to `memory-analysis`, `rtos-debug`, `serial-monitor`, or `wo
 
 ## Workflow
 
-1. Start J-Link GDB Server with device, interface, speed, and serial.
+1. Record approved reset/halt impact, board/probe identity, and recovery plan in `safety_preflight` when target state can change.
+2. Start J-Link GDB Server with device, interface, speed, and serial.
 2. Launch GDB with the exact ELF artifact.
 3. Connect to the configured GDB port, commonly `localhost:2331`.
-4. Reset and halt before deterministic inspection.
+4. Reset and halt only when approved by the preflight; otherwise begin with passive inspection.
 5. Capture registers, backtrace, and fault registers on failure.
 6. Use RTT capture when runtime logs are required.
 

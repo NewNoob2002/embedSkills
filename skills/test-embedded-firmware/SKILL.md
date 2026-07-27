@@ -38,7 +38,7 @@ Hand build failures to the appropriate build/development skill, target crashes t
 
 ## Platform Specifications
 
-Host tests do not prove target ABI, alignment, timing, peripheral, cache, interrupt, or RTOS behavior. Target/HIL tests require exclusive resource locking, stable board/probe identity, safe electrical limits, and OS-specific device handling. Read `shared/safety.md` before hardware stimulus.
+Host tests do not prove target ABI, alignment, timing, peripheral, cache, interrupt, or RTOS behavior. Target/HIL tests require exclusive resource locking, stable board/probe identity, safe electrical limits, and OS-specific device handling. Read `shared/safety.md` and create `safety_preflight` before hardware stimulus.
 
 ## Output Conventions
 

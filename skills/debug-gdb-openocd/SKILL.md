@@ -15,7 +15,7 @@ Use for OpenOCD-backed GDB debugging, crash reproduction, breakpoint sessions, r
 
 ## Necessary Inputs
 
-Require exact ELF/AXF symbols, OpenOCD server config or active port, target state, expected reset mode, and debug objective.
+Require exact ELF/AXF symbols, OpenOCD server config or active port, target state, expected reset mode, and debug objective. Read `shared/safety.md` and create `safety_preflight` before attaching if reset, halt, run, or breakpoint handling can change target timing or state.
 
 ## Automatic Detection
 
@@ -43,10 +43,11 @@ Pass fault evidence to `memory-analysis`, scheduler evidence to `rtos-debug`, an
 
 ## Workflow
 
-1. Start OpenOCD with the same probe and target used for flashing.
+1. Record approved reset/halt impact, board/probe identity, and recovery plan in `safety_preflight` when target state can change.
+2. Start OpenOCD with the same probe and target used for flashing.
 2. Launch GDB with the exact ELF artifact from the build.
 3. Connect to `localhost:3333`.
-4. Reset and halt before deterministic inspection.
+4. Reset and halt only when approved by the preflight; otherwise begin with passive inspection.
 5. Load symbols only from the matching ELF.
 6. Capture registers, backtrace, fault status registers, and relevant memory on failure.
 

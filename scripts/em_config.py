@@ -5,6 +5,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import tempfile
 from pathlib import Path
 
 
@@ -39,6 +41,7 @@ DEFAULT_CONFIG = {
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--init", metavar="PATH", help="Write a starter JSON config")
+    parser.add_argument("--force", action="store_true", help="Allow --init to replace an existing file")
     parser.add_argument("--print-default", action="store_true", help="Print default JSON config")
     args = parser.parse_args()
 
@@ -47,9 +50,21 @@ def main() -> int:
         return 0
 
     if args.init:
-        path = Path(args.init)
+        path = Path(args.init).expanduser()
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(DEFAULT_CONFIG, indent=2) + "\n", encoding="utf-8")
+        if path.exists() and not args.force:
+            raise SystemExit(f"refusing to overwrite existing config: {path}; rerun with --force")
+        temporary_path: Path | None = None
+        try:
+            with tempfile.NamedTemporaryFile(
+                mode="w", encoding="utf-8", dir=path.parent, prefix=f".{path.name}.", delete=False
+            ) as temporary:
+                temporary.write(json.dumps(DEFAULT_CONFIG, indent=2) + "\n")
+                temporary_path = Path(temporary.name)
+            os.replace(temporary_path, path)
+        finally:
+            if temporary_path is not None and temporary_path.exists():
+                temporary_path.unlink()
         print(path)
         return 0
 

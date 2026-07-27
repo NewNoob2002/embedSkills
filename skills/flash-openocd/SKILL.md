@@ -17,7 +17,7 @@ Use when programming MCU firmware through OpenOCD with ST-Link, CMSIS-DAP, J-Lin
 
 Require firmware artifact path, OpenOCD interface config, target config, probe serial when needed, reset policy, and verification requirement.
 
-For a raw `.bin`, also require the exact flash base address. Read `shared/safety.md` before any state-changing command.
+For a raw `.bin`, also require the exact flash base address. Read `shared/safety.md` and create `safety_preflight` before any state-changing command.
 
 ## Automatic Detection
 

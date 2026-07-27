@@ -58,7 +58,7 @@ flowchart TD
 
 The `skills/workflow` module coordinates the loop. Individual modules cover semantic C/C++ review; MCU and embedded Linux development; CMake and ESP-IDF builds; safe OpenOCD, J-Link, IDF, and Linux deployment; MCU and Linux debugging; serial/RTT/SWO monitoring; CAN, Modbus, and VISA/SCPI validation; memory, RTOS, and static analysis; STM32 HAL and peripheral drivers; and host-to-HIL testing.
 
-State-changing hardware workflows share the guardrails in `shared/safety.md`. Evidence passed between phases follows `shared/contracts.md`.
+State-changing hardware workflows require an approved `safety_preflight` from `shared/contracts.md` and share the guardrails in `shared/safety.md`. Evidence passed between phases is versioned and interface-specific.
 
 ## Validate
 
@@ -66,6 +66,7 @@ State-changing hardware workflows share the guardrails in `shared/safety.md`. Ev
 python scripts/validate_repo.py .
 python shared/project_detect.py .
 python scripts/em_config.py --print-default
+python -m unittest discover -s tests
 ```
 
-The repository validator also checks current skill frontmatter, required sections, `agents/openai.yaml` nesting/quoting/default prompts, references, and scripts.
+The repository validator checks the restricted frontmatter format, required sections, local links, `agents/openai.yaml`, mandatory safety gates for stateful skills, contract markers, Python syntax, and executable plan metadata. `project_detect.py` only recommends a hardware path after project classification; a detection result never authorizes a hardware action.

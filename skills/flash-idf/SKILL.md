@@ -17,7 +17,7 @@ Use for ESP32-family serial bootloader flashing, `idf.py flash`, `esptool.py`, m
 
 Require serial port, baud rate if nondefault, ESP-IDF build artifacts, target chip, reset mode if relevant, and monitor requirements.
 
-Read `shared/safety.md`. Preserve factory/NVS/calibration partitions unless the requested flash operation explicitly replaces them.
+Read `shared/safety.md` and create `safety_preflight`. Preserve factory/NVS/calibration partitions unless the requested flash operation explicitly replaces them.
 
 ## Automatic Detection
 

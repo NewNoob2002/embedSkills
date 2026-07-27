@@ -17,7 +17,7 @@ Use for SCPI/VISA-controlled power supplies, oscilloscopes, DMMs, signal generat
 
 Require VISA resource name, backend, safe limits, SCPI sequence, measurement tolerances, timeout, and cleanup state.
 
-Read `shared/safety.md`. Instrument output enable, load changes, waveform generation, and limit changes are state-changing operations.
+Read `shared/safety.md` and create `safety_preflight` before output enable, load changes, waveform generation, or limit changes.
 
 ## Automatic Detection
 
@@ -59,4 +59,4 @@ Require explicit voltage, current, power, frequency, duty-cycle, load, and timeo
 
 ## Output Contract
 
-Follow `shared/contracts.md#bus-validation-contract`.
+Follow `shared/contracts.md#bus-and-instrument-validation-contract`.

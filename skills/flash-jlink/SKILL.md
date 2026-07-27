@@ -17,7 +17,7 @@ Use when firmware must be programmed with SEGGER J-Link Commander, J-Flash, or r
 
 Require device name, probe serial when needed, interface, speed, firmware artifact, verify policy, and reset/run policy.
 
-For a raw `.bin`, also require the exact load address. Read `shared/safety.md` before any state-changing command.
+For a raw `.bin`, also require the exact load address. Read `shared/safety.md` and create `safety_preflight` before any state-changing command.
 
 ## Automatic Detection
 
@@ -54,18 +54,21 @@ Pass verified hardware to `debug-jlink`, `serial-monitor`, bus validation skills
 
 ## Command Script Example
 
+Use a checksummed binary and its verified address when an independent verification record is required:
+
 ```text
 device <device-name>
 si SWD
 speed 4000
 connect
-loadfile <firmware.hex>
+loadfile <firmware.bin> <verified-address>
+verifybin <firmware.bin> <verified-address>
 r
 g
 exit
 ```
 
-Use `loadfile firmware.bin <address>` for a raw binary; never infer its address. Do not unlock, recover, or mass-erase a protected target unless that destructive operation is explicitly in scope.
+`verifybin <file> <address>` reads target memory and compares it with the binary; it requires any external-flash controller initialization needed for reading. For HEX/ELF, use the installed J-Link version's documented matching verification mechanism or a checksummed binary; treat a missing/failed verification result as `verified: false`. Never infer a binary address. Do not unlock, recover, or mass-erase a protected target unless that destructive operation is explicitly in scope.
 
 ## Output Contract
 

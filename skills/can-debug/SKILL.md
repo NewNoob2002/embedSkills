@@ -17,7 +17,7 @@ Use for CAN/CAN-FD frame validation, heartbeat checks, DBC signal checks, error-
 
 Require adapter/channel, bitrate, CAN-FD settings if any, expected arbitration IDs, DLC, payload or DBC signals, timing limits, and stimulus plan.
 
-Read `shared/safety.md`. Start listen-only when possible; transmit only when the requested scope and allowed arbitration IDs/payloads are explicit because CAN traffic may actuate hardware.
+Read `shared/safety.md` and create `safety_preflight` before active traffic. Start listen-only when possible; transmit only when the requested scope and allowed arbitration IDs/payloads are explicit because CAN traffic may actuate hardware.
 
 ## Automatic Detection
 
@@ -58,4 +58,4 @@ Record timestamp, interface, arbitration ID, direction, flags, DLC, payload, dec
 
 ## Output Contract
 
-Follow `shared/contracts.md#bus-validation-contract`.
+Follow `shared/contracts.md#bus-and-instrument-validation-contract`.

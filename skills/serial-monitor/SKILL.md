@@ -17,6 +17,8 @@ Use for UART, RTT, SWO, ITM, boot logs, health events, smoke tests, and CI/HIL r
 
 Require transport, port/channel, baud or trace settings, capture duration, reset timing, required events, and output path.
 
+Read `shared/safety.md` and create `safety_preflight` before toggling DTR/RTS, resetting/running the target, or changing trace controls.
+
 ## Automatic Detection
 
 Look for serial-port names, RTT references, logging modules, required event lists, `idf.py monitor`, J-Link RTT usage, or HIL scripts.
@@ -45,9 +47,9 @@ Pass runtime evidence to `workflow`, bus skills, `rtos-debug`, or debug skills f
 
 1. Determine transport: UART, RTT, SWO, ITM, or project-specific stream.
 2. Configure port, baud, parity, stop bits, and timeout.
-3. Determine whether opening the port or toggling DTR/RTS resets or enters the bootloader; set lines deliberately.
+3. Determine whether opening the port or toggling DTR/RTS resets or enters the bootloader; set lines only when approved by the preflight.
 4. Start capture before reset when boot logs matter.
-5. Reset or run the target.
+5. Reset or run the target only when it is in the approved scope.
 6. Capture raw bytes losslessly before decoding text; record encoding and dropped/invalid byte counts.
 7. Normalize important events and check required events from the test plan.
 

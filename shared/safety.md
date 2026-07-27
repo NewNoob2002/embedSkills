@@ -1,27 +1,31 @@
 # Embedded Hardware Safety
 
-Apply these guardrails before commands that can change hardware, storage, buses, or lab equipment.
+Read this file and create `safety_preflight` from `shared/contracts.md` before a command that can change target, storage, bus, or instrument state.
+
+## State-Changing Operations
+
+Treat erase, flash, fuse/option-byte/protection changes, storage writes, bus writes, actuator commands, instrument output changes, reset/halt/run, debugger attachment that can pause a target, and DTR/RTS toggling as state-changing. Inspection, passive capture, configuration discovery, and dry runs are read-only only when they do not alter these controls.
 
 ## Authorization Boundary
 
-- Treat inspection, configuration discovery, log reading, and dry runs as read-only.
-- Treat erase, flash, fuse/option-byte changes, protection changes, mass-storage writes, bus transmission, actuator commands, and instrument output enable as state-changing.
-- Execute state-changing steps only when they are within the user's requested scope and the exact target is identified. Stop for clarification when the board, probe, storage device, address, voltage/current limit, or artifact is ambiguous.
+- Execute a state-changing operation only when it is within the user's requested scope or an identified test plan, the exact target is identified, and the preflight is approved.
+- Stop for clarification when board, probe/adapter serial, port, storage device, address, payload, voltage/current limit, reset effect, artifact, or recovery path is ambiguous.
+- Do not turn a detection result into permission to flash, reset, transmit, attach a debugger, or enable an output.
 
 ## Preflight
 
-1. Record the exact target, probe or adapter serial, power state, artifact path, checksum, and tool version.
-2. Confirm the artifact matches the MCU/board and that raw binaries have an explicit load address or partition.
-3. Preserve recoverability: back up device-specific calibration, MAC/keys, partition tables, and boot configuration when the workflow may overwrite them.
-4. Check power, voltage levels, grounds, isolation, reset/boot straps, and emergency-stop expectations.
-5. Use the least invasive operation first; capture passive evidence before transmitting or modifying state.
+1. Record board identity, probe/adapter serial, power state, tool version, artifact checksum or exact stimulus, and recovery plan.
+2. Confirm the artifact matches the target. Require explicit load address/partition for raw binaries and explicit destination for storage images.
+3. Preserve recoverability: back up calibration, identity, keys, partition tables, boot configuration, and user data when in the overwrite range.
+4. Confirm power, voltage levels, grounds, isolation, reset/boot straps, interlocks, and emergency-stop expectations.
+5. Apply explicit bounds for addresses, CAN IDs/payloads, Modbus writes, SCPI limits, timeouts, and retries. Capture passive evidence first.
 
 ## Never Guess
 
-- Never infer a raw `.bin` load address, Linux block device, partition number, fuse value, option byte, security key, or safe instrument limit.
-- Never disable readout/security protection or erase unique provisioning data merely to make flashing succeed.
-- Never use a force or mass-erase option until its effect and recovery path are explicit.
+- Never infer a raw `.bin` address, block device, partition, slot, fuse/option-byte value, security key, reset safety, or instrument limit.
+- Never disable readout/security protection or erase provisioning data merely to make flashing succeed.
+- Never use force, mass erase, unlock/recover, destructive partitioning, or broad bus traffic until its effect and recovery path are explicit.
 
 ## Postflight
 
-Verify the written data, restore the requested run/safe state, turn instrument outputs off when the test requires cleanup, and record the exact command plus result in the relevant contract.
+Verify the requested result, restore the requested run/safe state, turn instrument outputs off when required, preserve/redact sensitive evidence, and record the exact command plus result in the relevant contract.

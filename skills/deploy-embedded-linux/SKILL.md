@@ -5,7 +5,7 @@ description: Safely deploy and verify embedded Linux applications, packages, ker
 
 # Deploy Embedded Linux
 
-Treat every destination, partition, boot slot, and rollback path as explicit data. Read `shared/safety.md` before execution.
+Treat every destination, partition, boot slot, and rollback path as explicit data. Read `shared/safety.md` and create `safety_preflight` before execution.
 
 Read [deployment routing](references/usage.md) before choosing an update or raw-media path.
 

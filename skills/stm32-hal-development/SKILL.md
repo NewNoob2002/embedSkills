@@ -23,7 +23,7 @@ Look for `.ioc`, `Drivers/STM32*_HAL_Driver`, `Core/Src`, `stm32*_hal_conf.h`, s
 
 ## Execution Steps
 
-Preserve generated-code boundaries, validate clock/pin/DMA/NVIC settings, implement changes in project modules or user sections, build, flash, and collect runtime/peripheral evidence.
+Preserve generated-code boundaries, validate clock/pin/DMA/NVIC settings, implement changes in project modules or user sections, build, then hand flash and active validation to the relevant safety-aware skill. Read `shared/safety.md` and create `safety_preflight` before any direct hardware execution.
 
 ## Failure Offloading
 
@@ -48,7 +48,7 @@ Pass firmware artifacts to `build-cmake`, hardware execution to flash/debug skil
 3. Keep board-specific pin and clock setup near existing project conventions.
 4. Use HAL callbacks carefully; route work into project modules when possible.
 5. Validate linker script flash/RAM sizes against the exact MCU.
-6. Build, flash, monitor boot logs, and validate the changed peripheral.
+6. Build, then use the matching flash/monitor skill with an approved preflight to validate the changed peripheral.
 
 ## Common Checks
 
